@@ -10,6 +10,11 @@ export type AnnouncedWallet = {
   provider: EthereumWallet // an EIP-1193 provider, passed straight to signInWithWeb3
 }
 
+// Cosmos wallets (Keplr, Leap, Cosmostation) also announce an EVM provider, but they
+// aren't Celo wallets, so they don't get a button.
+const NOT_CELO = /keplr|leap|cosmos/i
+const isCeloCapable = (info: AnnouncedWallet["info"]) => !NOT_CELO.test(`${info.rdns} ${info.name}`)
+
 export function useWallets() {
   const [wallets, setWallets] = useState<AnnouncedWallet[]>([])
   const [checked, setChecked] = useState(false)
@@ -19,7 +24,7 @@ export function useWallets() {
     const seen = new Map<string, AnnouncedWallet>()
     const onAnnounce = (event: Event) => {
       const detail = (event as CustomEvent<AnnouncedWallet>).detail
-      if (!detail?.info?.rdns || seen.has(detail.info.rdns)) return
+      if (!detail?.info?.rdns || seen.has(detail.info.rdns) || !isCeloCapable(detail.info)) return
       seen.set(detail.info.rdns, detail)
       setWallets([...seen.values()])
     }
