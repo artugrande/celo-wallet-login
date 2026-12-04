@@ -4,6 +4,12 @@ Sign in with a browser wallet on Celo through Sign-In with Ethereum ([EIP-4361](
 
 Live demo: https://celosupabase.arturogrande.com (use a desktop browser with MetaMask or another wallet extension).
 
+## Limits
+
+- **Browser extension wallets only**, such as MetaMask, found through EIP-6963 on desktop. Mobile and in-app wallets are out of scope for this demo.
+- **Smart contract wallets aren't supported yet.** Supabase Auth only accepts regular (EOA) signatures of 65 bytes, so Safe and ERC-4337 accounts fail with `signature must be 65 bytes long`.
+- **Rate limit Web3 sign-ins.** A wallet account has no email or phone, and creating wallets is free and easy to automate. Supabase allows 30 Web3 sign-ins per 5 minutes per IP address by default (`rate_limit_web3`). Tune it in **Authentication → Rate Limits**, and consider [CAPTCHA protection](https://supabase.com/docs/guides/auth/auth-captcha): `signInWithWeb3` accepts `options.captchaToken`. See [Potential for abuse](https://supabase.com/docs/guides/auth/auth-web3#potential-for-abuse).
+
 ## What it shows
 
 - **Wallet picker** with [EIP-6963](https://eips.ethereum.org/EIPS/eip-6963): one button per installed extension, instead of whichever one grabbed `window.ethereum`.
